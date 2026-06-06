@@ -1,0 +1,156 @@
+name: Quote Request
+description: Submit project details for a fixed-price quote.
+title: "Quote Request: "
+labels:
+  - quote-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please complete this form so I can review your issue and provide a clear fixed-price quote.
+
+  - type: input
+    id: contact_name
+    attributes:
+      label: Contact Name
+      placeholder: Your full name
+    validations:
+      required: true
+
+  - type: input
+    id: business_name
+    attributes:
+      label: Business or Community Name
+      placeholder: Company, project, or server name
+    validations:
+      required: false
+
+  - type: input
+    id: contact_email
+    attributes:
+      label: Best Email
+      placeholder: name@example.com
+    validations:
+      required: true
+
+  - type: input
+    id: contact_discord
+    attributes:
+      label: Discord Username (Optional)
+      placeholder: username
+    validations:
+      required: false
+
+  - type: dropdown
+    id: project_type
+    attributes:
+      label: What do you need help with?
+      options:
+        - Discord bot fix or build
+        - Website issue or feature
+        - Payment integration fix
+        - VPS or server troubleshooting
+        - Docker or container setup
+        - DNS, domain, or SSL issue
+        - Automation or AI workflow
+        - Monitoring and uptime setup
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem Summary
+      description: Describe what is broken or what you need built.
+      placeholder: The bot stopped responding after deploy and slash commands no longer register.
+    validations:
+      required: true
+
+  - type: textarea
+    id: desired_outcome
+    attributes:
+      label: Desired Outcome
+      description: What should success look like?
+      placeholder: Slash commands register, bot responds, and deployment is stable.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Current Tech Stack and Environment
+      description: Include languages, frameworks, hosting, and key tools.
+      placeholder: Node.js, Discord.js, Docker, Ubuntu VPS, Nginx reverse proxy.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_errors
+    attributes:
+      label: Error Messages or Logs
+      description: Paste relevant errors, screenshots, or output.
+      placeholder: Paste errors here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Relevant Links
+      description: Add website URLs, repos, dashboards, or docs.
+      placeholder: https://example.com
+    validations:
+      required: false
+
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Standard (3 to 7 days)
+        - Priority (1 to 3 days)
+        - Emergency (same day)
+    validations:
+      required: true
+
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      placeholder: YYYY-MM-DD or specific date and time
+    validations:
+      required: true
+
+  - type: dropdown
+    id: budget_range
+    attributes:
+      label: Budget Range
+      options:
+        - Under 300 USD
+        - 300 to 750 USD
+        - 750 to 1500 USD
+        - 1500 to 3000 USD
+        - 3000+ USD
+        - Not sure yet
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: access_ready
+    attributes:
+      label: Access and Readiness
+      options:
+        - label: I can provide required access (repo, hosting panel, or logs) after quote approval.
+        - label: I understand no credentials or sensitive secrets should be posted publicly in this issue.
+        - label: I understand final scope and price are confirmed before work starts.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      placeholder: Add any details that would help estimate effort and risk.
+    validations:
+      required: false
